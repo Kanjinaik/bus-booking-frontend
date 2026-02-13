@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Payment Data</title>
+</head>
+<body>
+    <h1>Setting Test Payment Data</h1>
+    <script>
+        // Set test payment data
+        const testPaymentData = {
+            razorpay_payment_id: 'pay_TEST123456789',
+            razorpay_order_id: 'order_TEST123456789',
+            status: 'success',
+            amount: 1500,
+            bookingDetails: {
+                busName: 'Kesineni Travels',
+                from: 'Hyderabad',
+                to: 'Bangalore',
+                date: '11/2/2026',
+                seats: 'L4A',
+                payment_method: 'Razorpay',
+                payment_status: 'COMPLETED'
+            }
+        };
+        
+        localStorage.setItem('lastPayment', JSON.stringify(testPaymentData));
+        console.log('Test payment data set:', testPaymentData);
+        
+        // Set test current payment data
+        const testCurrentPaymentData = {
+            bookingId: 'BK20260211001',
+            selectedBus: {
+                name: 'Kesineni Travels',
+                from: 'Hyderabad',
+                to: 'Bangalore',
+                date: '11/2/2026'
+            },
+            selectedSeats: [{id: 'L4A'}],
+            totalPrice: 1500,
+            paymentMethod: 'razorpay',
+            verifiedBooking: {
+                id: 12345,
+                passenger: {
+                    name: 'Test User',
+                    age: 25,
+                    gender: 'Male',
+                    seat_number: 'L4A',
+                    email: 'test@example.com',
+                    phone: '9999999999'
+                },
+                final_amount: 1500
+            }
+        };
+        
+        localStorage.setItem('currentPaymentData', JSON.stringify(testCurrentPaymentData));
+        console.log('Test current payment data set:', testCurrentPaymentData);
+        
+        document.body.innerHTML += '<p>Test data set successfully! You can now navigate to the booking confirmation page.</p>';
+    </script>
+</body>
+</html>
